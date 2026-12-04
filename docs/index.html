@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imóveis inVista — com o corretor de cada agenciamento</title>
+<style>
+:root{--lar:#FF7A00;--lar2:#e86a00;--tinta:#1f2430;--cinza:#5b5f6b;--claro:#8a8f9a;--fundo:#f6f4f1;--borda:#ece7e1;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--fundo);color:var(--tinta)}
+header{background:#fff;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:5}
+.topo{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topo img{height:42px}
+.topo .sub{color:var(--claro);font-size:14px;margin-left:auto}
+.filtros{max-width:1280px;margin:0 auto;padding:0 20px 14px;display:flex;gap:10px;flex-wrap:wrap}
+.filtros select,.filtros input{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--borda);border-radius:10px;background:#fff;color:var(--tinta);min-width:150px}
+.filtros input{flex:1;min-width:200px}
+.seg{display:flex;border:1px solid var(--borda);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:#fff;padding:9px 16px;cursor:pointer;color:var(--cinza)}
+.seg button.on{background:var(--lar);color:#fff;font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+.info{color:var(--cinza);font-size:14px;margin-bottom:16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.09)}
+.cor{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.cor .av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#ffe9d6;flex:none;border:2px solid #fff;box-shadow:0 0 0 2px var(--lar)}
+.cor .ini{display:flex;align-items:center;justify-content:center;color:var(--lar2);font-weight:700;font-size:15px}
+.cor b{display:block;font-size:14px;line-height:1.2}
+.cor small{color:var(--claro);font-size:12px}
+.foto{position:relative;aspect-ratio:4/3;background:#eee}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:10px;top:10px;background:var(--lar);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em}
+.tag.al{background:#1f2430}
+.cod{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);font-size:12px;padding:4px 9px;border-radius:20px;color:var(--cinza)}
+.corpo{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tipo{font-size:12px;color:var(--lar2);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.tit{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-transform:none}
+.loc{font-size:13px;color:var(--cinza)}
+.specs{display:flex;gap:12px;font-size:13px;color:var(--cinza);margin-top:4px;flex-wrap:wrap}
+.specs span{display:flex;align-items:center;gap:4px}
+.specs svg{width:15px;height:15px;stroke:var(--claro)}
+.preco{margin-top:auto;padding-top:10px;font-size:19px;font-weight:800}
+.preco small{display:block;font-size:12px;font-weight:500;color:var(--claro)}
+.mais{display:block;margin:28px auto 0;font:inherit;font-weight:600;background:var(--lar);color:#fff;border:0;border-radius:12px;padding:12px 28px;cursor:pointer}
+.vazio{text-align:center;color:var(--cinza);padding:60px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <img src="https://s01.jetimgs.com/tnkWTw8vLclyoxtJjBv4wokwJMN6ptPQbeSO2TTZo3reJld21F3KKmkLNjqk1ZyReDrbhJu-_3H4aH6PjaQSFUH1atUGNGcDK09SfME7fGhjeHI4P55B/horizontalinvistapng.webp" alt="inVista Imóveis">
+    <div class="seg" id="contrato">
+      <button data-v="Compra" class="on">Comprar</button><button data-v="Locação">Alugar</button><button data-v="">Todos</button>
+    </div>
+    <span class="sub" id="gerado"></span>
+  </div>
+  <div class="filtros">
+    <input id="busca" type="search" placeholder="Buscar por código, título ou bairro">
+    <select id="tipo"><option value="">Todos os tipos</option></select>
+    <select id="cidade"><option value="">Todas as cidades</option></select>
+    <select id="corretor"><option value="">Todos os corretores</option></select>
+    <select id="ordem">
+      <option value="rec">Mais recentes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option>
+    </select>
+  </div>
+</header>
+<main>
+  <div class="info" id="info"></div>
+  <div class="grade" id="grade"></div>
+  <button class="mais" id="mais" hidden>Ver mais imóveis</button>
+</main>
+<script src="dados.js"></script>
+<script>
+const D = window.DADOS, SITE = 'https://www.invistaimoveissm.com.br/imovel/imovel/';
+const $ = s => document.querySelector(s), POR = 24;
+let lista = [], mostrando = 0, contrato = 'Compra';
+const brl = v => v ? 'R$ ' + Number(v).toLocaleString('pt-BR', {maximumFractionDigits: 0}) : null;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '';
+const ic = {
+  dorm: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18M6 10V7a1 1 0 0 1 1-1h4v4M3 18v2M21 18v2"/></svg>',
+  banh: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg>',
+  vaga: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M4 11h16"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/></svg>',
+  area: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h3M4 14h3M9 4v3M14 4v3"/></svg>'
+};
+
+function opcoes(sel, valores) {
+  [...new Set(valores.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+    .forEach(v => sel.insertAdjacentHTML('beforeend', `<option>${esc(v)}</option>`));
+}
+function corretor(i) { return D.corretores[i.corretor] || null; }
+
+function card(i) {
+  const c = corretor(i);
+  const nome = c ? c.nome : 'inVista Imóveis';
+  const papel = c && c.cargo && !/^inVista/i.test(nome) ? c.cargo : (c && c.creci ? 'CRECI ' + c.creci : 'Corretor(a)');
+  const av = c && c.foto
+    ? `<img class="av" src="${esc(c.foto)}" alt="" loading="lazy">`
+    : `<span class="av ini">${esc(nome.split(' ').map(p => p[0]).slice(0, 2).join(''))}</span>`;
+  const aluguel = i.contrato && i.contrato.includes('Loca') && !(contrato === 'Compra');
+  const valor = aluguel ? (brl(i.aluguel) || brl(i.venda)) : (brl(i.venda) || brl(i.aluguel));
+  const rotulo = aluguel && i.aluguel ? 'Aluguel por mês' : (i.venda ? 'Venda' : (i.aluguel ? 'Aluguel por mês' : ''));
+  const sp = [];
+  if (i.dorm) sp.push(`<span>${ic.dorm}${i.dorm} dorm.</span>`);
+  if (i.banh) sp.push(`<span>${ic.banh}${i.banh}</span>`);
+  if (i.vagas) sp.push(`<span>${ic.vaga}${i.vagas}</span>`);
+  if (i.area) sp.push(`<span>${ic.area}${Math.round(i.area)} m²</span>`);
+  const loc = [i.bairro, i.cidade].filter(Boolean).join(', ');
+  return `<a class="card" href="${SITE}${encodeURIComponent(i.cod)}" target="_blank" rel="noopener">
+    <div class="cor">${av}<div><b>${esc(nome)}</b><small>${esc(papel)}</small></div></div>
+    <div class="foto">${i.foto ? `<img src="${esc(i.foto)}" alt="" loading="lazy">` : ''}
+      <span class="tag${aluguel ? ' al' : ''}">${aluguel ? 'Aluguel' : 'Venda'}</span><span class="cod">Cód. ${esc(i.cod)}</span></div>
+    <div class="corpo">
+      <div class="tipo">${esc(i.tipo || '')}</div>
+      <div class="tit">${esc(cap(i.titulo || ''))}</div>
+      ${loc ? `<div class="loc">${esc(loc)}</div>` : ''}
+      ${sp.length ? `<div class="specs">${sp.join('')}</div>` : ''}
+      <div class="preco">${valor ? `<small>${rotulo}</small>${valor}` : '<small>Valor</small>Consulte'}</div>
+    </div></a>`;
+}
+
+function filtrar() {
+  const q = $('#busca').value.trim().toLowerCase(), t = $('#tipo').value, ci = $('#cidade').value,
+        co = $('#corretor').value, o = $('#ordem').value;
+  lista = D.imoveis.filter(i =>
+    (!contrato || (i.contrato || '').includes(contrato)) &&
+    (!t || i.tipo === t) && (!ci || i.cidade === ci) && (!co || String(i.corretor) === co) &&
+    (!q || [i.cod, i.titulo, i.bairro].join(' ').toLowerCase().includes(q)));
+  const preco = i => contrato === 'Locação' ? (i.aluguel || i.venda || 0) : (i.venda || i.aluguel || 0);
+  if (o === 'menor') lista.sort((a, b) => (preco(a) || 1e15) - (preco(b) || 1e15));
+  else if (o === 'maior') lista.sort((a, b) => preco(b) - preco(a));
+  else lista.sort((a, b) => String(b.atualizado || '').localeCompare(String(a.atualizado || '')));
+  mostrando = 0; $('#grade').innerHTML = '';
+  $('#info').textContent = lista.length.toLocaleString('pt-BR') + (lista.length === 1 ? ' imóvel encontrado' : ' imóveis encontrados');
+  if (!lista.length) $('#grade').innerHTML = '<div class="vazio">Nenhum imóvel com esses filtros.</div>';
+  mais();
+}
+function mais() {
+  $('#grade').insertAdjacentHTML('beforeend', lista.slice(mostrando, mostrando + POR).map(card).join(''));
+  mostrando += POR; $('#mais').hidden = mostrando >= lista.length;
+}
+
+opcoes($('#tipo'), D.imoveis.map(i => i.tipo));
+opcoes($('#cidade'), D.imoveis.map(i => i.cidade));
+Object.entries(D.corretores).sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'))
+  .forEach(([id, c]) => $('#corretor').insertAdjacentHTML('beforeend', `<option value="${id}">${esc(c.nome)}</option>`));
+$('#gerado').textContent = 'Atualizado em ' + D.gerado;
+document.querySelectorAll('#contrato button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#contrato button').forEach(x => x.classList.toggle('on', x === b));
+  contrato = b.dataset.v; filtrar();
+});
+['busca', 'tipo', 'cidade', 'corretor', 'ordem'].forEach(id => $('#' + id).addEventListener('input', filtrar));
+$('#mais').onclick = mais;
+filtrar();
+</script>
+</body>
+</html>

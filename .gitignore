@@ -1,0 +1,5 @@
+# Chaves e dados internos: nunca enviar
+.env
+*.json
+__pycache__/
+*.bat
